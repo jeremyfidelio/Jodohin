@@ -5,6 +5,8 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
@@ -19,6 +21,7 @@ class User extends Authenticatable
      *
      * @var list<string>
      */
+    protected $table = 'users';
     protected $fillable = [
         'name',
         'email',
@@ -35,6 +38,36 @@ class User extends Authenticatable
         'remember_token',
     ];
 
+    // relation to profile
+    public function profile(): HasOne {
+        return $this->hasOne(Profile::class);
+    }
+
+
+    // relation to swipers 
+    public function swipes(): HasMany {
+        return $this->hasMany(Swipe::class, 'swiper_id');
+    }
+
+    // relation to message relay
+    public function sentMessages(): HasMany {
+        return $this->hasMany(Message::class, 'sender_id');
+    }
+
+    // check any blocked user by user
+    public function blocks(): HasMany {
+        return $this->hasMany(Block::class, 'blocker_id');
+    }
+
+    public function sentMeetups(): HasMany {
+        return $this->hasMany(Meetup::class, 'inviter_id');
+    }
+
+    public function reports(): HasMany {
+        return $this->hasMany(Report::class, 'reporter_id');
+    }
+
+    // 
     /**
      * Get the attributes that should be cast.
      *
@@ -45,6 +78,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'banned_at' => 'datetime',
         ];
     }
 }

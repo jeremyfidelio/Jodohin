@@ -32,7 +32,7 @@ return new class extends Migration
             ->nullOnDelete();
             $table->decimal('lat', 10, 7)->nullable();
             $table->decimal('lng', 10, 7)->nullable();
-            $table->enum('pref_gender', ['male', 'female', 'all'])->default('all');
+            $table->enum('pref_gender', ['male', 'female'])->nullable();
             $table->unsignedTinyInteger('pref_age_min')->default(18);
             $table->unsignedTinyInteger('pref_age_max')->default(30);
             $table->unsignedSmallInteger('max_distance')->default(30);
