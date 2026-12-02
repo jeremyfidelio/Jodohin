@@ -46,4 +46,3 @@ class MeetupFactory extends Factory
         return $this->state(fn (array $attributes) => ['status' => 'cancelled']);
     }
 }
-
