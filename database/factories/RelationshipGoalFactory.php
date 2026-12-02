@@ -18,7 +18,13 @@ class RelationshipGoalFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+             'name' => fake()->unique()->randomElement([
+                'Udah Pacaran',
+                'Teman ngobrol',
+                'Masih cari tahu',
+                'Santai',
+                'Teman jalan',
+            ]),
         ];
     }
 }
