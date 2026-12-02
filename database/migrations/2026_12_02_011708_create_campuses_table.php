@@ -11,6 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // Lokasi kampus -> estimasi jarak dibikin admin (gweh)
         Schema::create('campuses', function (Blueprint $table) {
             $table->id();
             $table->string('name', 150);

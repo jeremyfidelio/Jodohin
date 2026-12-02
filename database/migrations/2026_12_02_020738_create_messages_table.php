@@ -11,6 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // message relay
         Schema::create('messages', function (Blueprint $table) {
             $table->id();
             $table->foreignId('match_id')

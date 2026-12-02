@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('places', function (Blueprint $table) {
             $table->id();
-            // No hapus boleh Update
+            // No hapus boleh Update diupdate admin
             $table->foreignId('campus_id')
                 ->constrained()
                 ->cascadeOnUpdate()

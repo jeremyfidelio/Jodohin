@@ -11,6 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // buat nyari nanti apakah when a like b apakah sebelumnya b likes a juga
+        // if yes berarti matches dan chat open untuk keduanya
         Schema::create('swipes', function (Blueprint $table) {
             $table->id();
             $table->foreignId('swiper_id')

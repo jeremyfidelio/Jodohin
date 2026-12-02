@@ -11,6 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // untuk cek apakah keduanya punya hak akses untuk saling chat
+        // sama berapa banyak chat 
+        // if unmatch -> 403 error forbid jadi ga bisa buka
         Schema::create('matches', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_one_id')

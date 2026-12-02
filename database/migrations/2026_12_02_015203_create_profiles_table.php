@@ -11,6 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // user's profile
         Schema::create('profiles', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')

@@ -11,6 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // boleh update 
         Schema::create('interest_profile', function (Blueprint $table) {
             $table->foreignId('profile_id')
             ->constrained()

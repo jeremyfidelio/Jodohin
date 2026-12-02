@@ -11,6 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // user a block user b
         Schema::create('blocks', function (Blueprint $table) {
             $table->id();
             $table->foreignId('blocker_id')

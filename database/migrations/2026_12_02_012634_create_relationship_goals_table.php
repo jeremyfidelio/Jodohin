@@ -11,6 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // User milih dari pilihan yang dikelola admin (gweh admin lu anggota)
         Schema::create('relationship_goals', function (Blueprint $table) {
             $table->id();
             $table->string('name', 50);
